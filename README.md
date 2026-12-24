@@ -3,7 +3,7 @@
 When someone who holds your contracts' keys leaves, move every contract to the new admin in **one
 transaction**, then show on the ledger that the **old key no longer works**.
 
-<!-- DEMO_VIDEO -->
+https://github.com/user-attachments/assets/4cd9ce5c-bbd2-4fe9-86e2-572bb642ea52
 
 ## The problem
 
