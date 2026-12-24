@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: stellar/stellar-cli@v30.0.1
+      - run: cargo fmt --all --check
+      - run: stellar contract build
+      - run: cargo clippy --workspace --all-targets --features handover/wasm-tests -- -D warnings
+      - run: cargo test --workspace --features handover/wasm-tests
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  # The whole product on a private Stellar network: deploy, the command-line demo, the evidence
+  # check, then a real browser. No testnet, so a busy public network cannot fail a build.
+  end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NETWORK: local
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: stellar/stellar-cli@v30.0.1
+      - name: Start a private network
+        run: |
+          docker run --detach --name network --publish 127.0.0.1:8000:8000 \
+            stellar/quickstart:testing@sha256:ba6e77efbf5fff3496a3498d27ac0008a0bba62b8d6de49c7d9a2b0cc7a669e5 \
+            --local --enable rpc,horizon
+          # Friendbot starts last, so wait until it can actually create an account.
+          address=$(stellar keys generate probe --overwrite >/dev/null 2>&1; stellar keys address probe)
+          for _ in $(seq 1 90); do
+            curl --fail --silent "http://localhost:8000/friendbot?addr=$address" >/dev/null && exit 0
+            sleep 2
+          done
+          docker logs network | tail -50
+          exit 1
+      - run: npm ci
+      - run: npm run deploy
+      - run: npm run demo -- --record
+      - run: npm run verify
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results
