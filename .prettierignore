@@ -1,0 +1,10 @@
+target/
+dist/
+node_modules/
+deployments/
+test-results/
+playwright-report/
+Cargo.lock
+package-lock.json
+contracts/**/test_snapshots/
+*.md

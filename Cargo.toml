@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = ["contracts/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+soroban-sdk = "=30.0.0"
+# OpenZeppelin's Ownable on soroban-sdk 30. Not on crates.io yet, so pinned to a commit.
+stellar-access = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "bb10b0a51dd331e6cacb6adf7bf87b706e413a12" }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+# Smaller build output; nobody steps through these tests in a debugger.
+[profile.dev]
+debug = 0

@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+target/
+dist/
+.stellar/
+test_snapshots/
+test-results/
+playwright-report/
+deployments/local*.json

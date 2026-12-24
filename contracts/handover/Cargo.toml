@@ -1,0 +1,23 @@
+[package]
+name = "handover"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[features]
+# Also run the tests against the built wasm files. Build them first: `stellar contract build`.
+wasm-tests = []
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+treasury = { path = "../treasury" }
+fee-switch = { path = "../fee-switch" }
+payroll = { path = "../payroll" }
