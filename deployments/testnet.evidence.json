@@ -1,0 +1,95 @@
+{
+  "network": "testnet",
+  "recordedAt": "2026-12-24T10:49:15.204Z",
+  "handoverContract": "CBNWCRORJZW3UFZJ7S5VDQJHEVTPK3DCJFWZPPH4IBZWSDIKOMWMUNP7",
+  "leaver": "GCPDSHSNODZW4M37FXVM22THK7VLZGNMUV4YZ3HUNJG5JP7AIRG2UG7T",
+  "successor": "GDYVN2X2E6345DZKSZO2PL6AEB7LSRB3V6NNRZE7PS4XAN2BO7G5MOHR",
+  "contracts": [
+    {
+      "contract": "CBMWUEYOSTE44OMFXRBSCYGKNQPTTKLTM7VMSGJBU6ZJEQRLYBPU6GQI",
+      "label": "Test dollar",
+      "kind": "asset"
+    },
+    {
+      "contract": "CAEYMYQX5XHHDI4NCLAQWBYVRMNGZEN36EWXZ6Z74OAJVQNTOTMZBTOT",
+      "label": "Team token",
+      "kind": "asset"
+    },
+    {
+      "contract": "CDIO2HJZ5M4X52PETGGDE5SVHL6YTG5SCCDYJCYHJ5D3ZYGYIPML7BSD",
+      "label": "Treasury",
+      "kind": "treasury"
+    },
+    {
+      "contract": "CAVOKYVX5KQX5QJMTTXDEBMBSZEQPKU5ZYJI5DYQHA2TLL5U5NLPKTTY",
+      "label": "Payroll",
+      "kind": "payroll"
+    },
+    {
+      "contract": "CDYB3VSHAIG2OJRBCRAQCTWJCYXWX4IYVLWBCE46QHGRLSZ5B4ER7HJT",
+      "label": "Fee switch",
+      "kind": "fee-switch"
+    }
+  ],
+  "control": [
+    {
+      "contract": "CBMWUEYOSTE44OMFXRBSCYGKNQPTTKLTM7VMSGJBU6ZJEQRLYBPU6GQI",
+      "fn": "mint",
+      "hash": "f47a8386de175135dbe39cd0ab33e67367d8f270a9b846a77e694bdd2f5ce3cc"
+    },
+    {
+      "contract": "CAEYMYQX5XHHDI4NCLAQWBYVRMNGZEN36EWXZ6Z74OAJVQNTOTMZBTOT",
+      "fn": "mint",
+      "hash": "434bf419d2211ddeb007a52ee7041a07d70e8721566122ba3c454ec485f8b094"
+    },
+    {
+      "contract": "CDIO2HJZ5M4X52PETGGDE5SVHL6YTG5SCCDYJCYHJ5D3ZYGYIPML7BSD",
+      "fn": "withdraw",
+      "hash": "f324d695a33efe6889f5bc54c1e1053df45b6f18bfc5b3788f4bd106ce296f97"
+    },
+    {
+      "contract": "CAVOKYVX5KQX5QJMTTXDEBMBSZEQPKU5ZYJI5DYQHA2TLL5U5NLPKTTY",
+      "fn": "set_salary",
+      "hash": "c196c15caa045eeec458bcaf98b8aa15b87113108121643947a4cd3270393a53"
+    },
+    {
+      "contract": "CDYB3VSHAIG2OJRBCRAQCTWJCYXWX4IYVLWBCE46QHGRLSZ5B4ER7HJT",
+      "fn": "set_fee",
+      "hash": "34f73704f69f54a450bef44afc03059446881e8292edc340fb46940dfa23e5a1"
+    }
+  ],
+  "refusedHandover": {
+    "hash": "316bc44ccce92bcce1c5706a7518ede3cfb5a1c0d9de6b3c7913b4f63591f18e",
+    "staleContract": "CDYB3VSHAIG2OJRBCRAQCTWJCYXWX4IYVLWBCE46QHGRLSZ5B4ER7HJT"
+  },
+  "handover": {
+    "hash": "ef83c1d8fede744ac5d0844d6c2a2ab3089625c27a69686b3ed5ce4981990bcd"
+  },
+  "oldKeyRefused": [
+    {
+      "contract": "CBMWUEYOSTE44OMFXRBSCYGKNQPTTKLTM7VMSGJBU6ZJEQRLYBPU6GQI",
+      "fn": "mint",
+      "hash": "d545ae0c48f768a6f845a4ef751ee560a9bb8bd505048b3869365383419e4c5a"
+    },
+    {
+      "contract": "CAEYMYQX5XHHDI4NCLAQWBYVRMNGZEN36EWXZ6Z74OAJVQNTOTMZBTOT",
+      "fn": "mint",
+      "hash": "bbfce58e17f33d59f3b214a9c419b3a7cc65b5ad5a44c98dcc6a8c024ef7d41c"
+    },
+    {
+      "contract": "CDIO2HJZ5M4X52PETGGDE5SVHL6YTG5SCCDYJCYHJ5D3ZYGYIPML7BSD",
+      "fn": "withdraw",
+      "hash": "e99255a0f609d76fa1c027e4e2ecd7bc8f0038b2a19ca78de76a271721cf22c7"
+    },
+    {
+      "contract": "CAVOKYVX5KQX5QJMTTXDEBMBSZEQPKU5ZYJI5DYQHA2TLL5U5NLPKTTY",
+      "fn": "set_salary",
+      "hash": "77fd2b527fce52f7e9231c9417624701b27f2d4081bd6e2d9e73472439257a3f"
+    },
+    {
+      "contract": "CDYB3VSHAIG2OJRBCRAQCTWJCYXWX4IYVLWBCE46QHGRLSZ5B4ER7HJT",
+      "fn": "set_fee",
+      "hash": "ba9e42b51f2feb7265e41ee627eacea495b278a57ce84ae968f5e63b01fb9615"
+    }
+  ]
+}

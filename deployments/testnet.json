@@ -1,0 +1,11 @@
+{
+  "network": "testnet",
+  "handover": "CBNWCRORJZW3UFZJ7S5VDQJHEVTPK3DCJFWZPPH4IBZWSDIKOMWMUNP7",
+  "wasm": {
+    "handover": "60f3c8b8f29aaf8044ecf23202c92f34575a2057131468cc05716dab93ba86ca",
+    "treasury": "c73ae74764ab25efe9e1bcff46e4e22affd260489e181cb331ce320759889860",
+    "payroll": "da005f6b9e72fbb0bfcbc9baf2859df965625d1bb2863fdabaaaaa8528a6444e",
+    "feeSwitch": "f2804e3113437cc0b7c98916f205c8502769aa4a6c9f3f6ba7ac63824250d402"
+  },
+  "deployedAt": "2026-12-24T10:47:15.046Z"
+}
